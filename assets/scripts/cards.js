@@ -857,6 +857,15 @@ const cards = [
     },    
 	
     {
+        title: "CNAS",
+        url: "https://amicale-vra26.opence.fr/",
+        text: "CNAS",
+		label:"CNAS",
+		icon: "./assets/img/card_content/cnas.png",
+		category: "pro"
+    },    
+	
+    {
         title: "wever - mobilité participative",
         url: "https://yeswever.com/",
         text: "Wever",

@@ -598,7 +598,7 @@ const cards = [
 	{
         title: "La Guerre des Gangs",
         url: "https://www.guerredesgangs.net/beta/index.html#home",
-        icon: null,
+        icon: "./assets/img/card_content/gdg.png",
 		text: "Guerre des Gangs",
 		label: "GDG",
 		category: "Gaming"

@@ -2,7 +2,24 @@
     <div class="display_column center">
         <h2>🎨 Colors</h2>
     </div>
+    <div class="color-picker">
+        <h3>🎨 Color Picker</h3>
 
+        <!-- Sélecteur de couleur natif -->
+        <div class="picker-control">
+            <label for="colorInput">Choisir une couleur</label>
+            <input type="color" id="colorInput" value="#3447AA">
+        </div>
+
+        <!-- Code HEX -->
+        <!-- <div class="picker-control">
+            <label for="hexInput">Code HEX</label>
+            <input type="text" id="hexInput" value="#3447AA" maxlength="7">
+        </div> -->
+
+        <!-- Aperçu -->
+        <!-- <div class="color-preview" id="colorPreview"></div> -->
+    </div>
     <!-- ================================================== -->
     <!-- HSL : COMPRENDRE LES COULEURS                      -->
     <!-- ================================================== -->
@@ -397,24 +414,7 @@
     </div>
 
 
-<div class="color-picker">
-    <h3>🎨 Color Picker</h3>
 
-    <!-- Sélecteur de couleur natif -->
-    <div class="picker-control">
-        <label for="colorInput">Choisir une couleur</label>
-        <input type="color" id="colorInput" value="#3447AA">
-    </div>
-
-    <!-- Code HEX -->
-    <div class="picker-control">
-        <label for="hexInput">Code HEX</label>
-        <input type="text" id="hexInput" value="#3447AA" maxlength="7">
-    </div>
-
-    <!-- Aperçu -->
-    <div class="color-preview" id="colorPreview"></div>
-</div>
 
 <style>
 .color-picker {
@@ -428,11 +428,11 @@
     color: #222;
 }
 
-.picker-control {
+/* .picker-control {
     display: flex;
     flex-direction: column;
     gap: 5px;
-}
+} */
 
 .color-picker input[type="color"] {
     width: 100%;
@@ -446,25 +446,25 @@
     text-transform: uppercase;
 }
 
-.color-preview {
+/* .color-preview {
     width: 100%;
     height: 60px;
     border-radius: 8px;
     background: #3447AA;
     border: 1px solid #999;
-}
+} */
 </style>
 
 <script>
 const colorInput = document.getElementById("colorInput");
-const hexInput = document.getElementById("hexInput");
-const colorPreview = document.getElementById("colorPreview");
+//const hexInput = document.getElementById("hexInput");
+//const colorPreview = document.getElementById("colorPreview");
 
 // Mise à jour de l'aperçu et du code HEX
 function updateColor(color) {
     colorPreview.style.backgroundColor = color;
     colorInput.value = color;
-    hexInput.value = color.toUpperCase();
+//    hexInput.value = color.toUpperCase();
 }
 
 // Sélection via le picker
@@ -473,13 +473,13 @@ colorInput.addEventListener("input", () => {
 });
 
 // Saisie manuelle du code HEX
-hexInput.addEventListener("input", () => {
-    const hex = hexInput.value.trim();
+//hexInput.addEventListener("input", () => {
+//    const hex = hexInput.value.trim();
 
-    if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
-        updateColor(hex);
-    }
-});
+//    if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+//        updateColor(hex);
+//    }
+//});
 </script>
 
     <!-- ================================================== -->

@@ -1,25 +1,27 @@
 <dialog id="colors">
     <div class="display_column center">
         <h2>🎨 Colors</h2>
-    </div>
-    <div class="color-picker">
-        <h3>🎨 Color Picker</h3>
-
-        <!-- Sélecteur de couleur natif -->
-        <div class="picker-control">
-            <label for="colorInput">Choisir une couleur</label>
-            <input type="color" id="colorInput" value="#3447AA">
+        
+        <div class="color-picker">
+            <h3>🎨 Color Picker</h3>
+            <!-- Sélecteur de couleur natif -->
+            <div class="picker-control">
+                <label for="colorInput">Choisir une couleur</label>
+                <input type="color" id="colorInput" value="#3447AA">
+            </div>
+            
+            <!-- Code HEX -->
+            <div class="picker-control">
+                <label for="hexInput">Code HEX</label>
+                <input type="text" id="hexInput" value="#3447AA" maxlength="7">
+            </div>
+            
+            <!-- Aperçu -->
+            <div class="color-preview" id="colorPreview"></div>
         </div>
-
-        <!-- Code HEX -->
-        <!-- <div class="picker-control">
-            <label for="hexInput">Code HEX</label>
-            <input type="text" id="hexInput" value="#3447AA" maxlength="7">
-        </div> -->
-
-        <!-- Aperçu -->
-        <!-- <div class="color-preview" id="colorPreview"></div> -->
     </div>
+
+
     <!-- ================================================== -->
     <!-- HSL : COMPRENDRE LES COULEURS                      -->
     <!-- ================================================== -->
@@ -421,18 +423,18 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    width: 220px;
+    width: 50%;
     padding: 15px;
     border-radius: 12px;
     background: #f0f0f0;
     color: #222;
 }
 
-/* .picker-control {
+.picker-control {
     display: flex;
     flex-direction: column;
     gap: 5px;
-} */
+} 
 
 .color-picker input[type="color"] {
     width: 100%;
@@ -446,13 +448,13 @@
     text-transform: uppercase;
 }
 
-/* .color-preview {
+.color-preview {
     width: 100%;
     height: 60px;
     border-radius: 8px;
     background: #3447AA;
     border: 1px solid #999;
-} */
+} 
 </style>
 
 <script>

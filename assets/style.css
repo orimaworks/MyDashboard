@@ -1446,3 +1446,41 @@ details[open] summary::after {
         gap: 35px;
     }
 }
+
+
+
+
+
+
+/* =====================================================
+        pickup colors
+   ===================================================== */
+.hex-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.hex-control input {
+    flex: 1;
+    min-width: 0;
+}
+
+#copyHex {
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+.color-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-family: monospace;
+    font-weight: bold;
+    transition: background-color 0.15s ease;
+}

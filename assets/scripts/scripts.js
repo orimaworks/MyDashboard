@@ -132,70 +132,79 @@ cards.forEach(card => {
 //--------------------------------------
 //      PICKUP COLORS
 //--------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
 
-const colorInput = document.getElementById("colorInput");
-const hexInput = document.getElementById("hexInput");
-const colorPreview = document.getElementById("colorPreview");
-const copyHex = document.getElementById("copyHex");
+    const colorInput = document.getElementById("colorInput");
+    const hexInput = document.getElementById("hexInput");
+    const colorPreview = document.getElementById("colorPreview");
+    const copyHex = document.getElementById("copyHex");
 
-// Validation HEX
-const isValidHex = hex => /^#[0-9A-F]{6}$/i.test(hex);
-
-// Calcul du contraste
-function getContrastColor(hex) {
-    const [r, g, b] = hex.match(/[0-9A-F]{2}/gi).map(v => parseInt(v, 16));
-
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 150
-        ? "#000000"
-        : "#FFFFFF";
-}
-
-// Synchronisation
-function updateColor(color) {
-    if (!isValidHex(color)) return;
-
-    color = color.toUpperCase();
-
-    colorInput.value = color;
-    hexInput.value = color;
-
-    colorPreview.style.backgroundColor = color;
-    colorPreview.style.color = getContrastColor(color);
-    colorPreview.textContent = color;
-}
-
-// Color picker
-colorInput.addEventListener("input", () => {
-    updateColor(colorInput.value);
-});
-
-// Saisie HEX
-hexInput.addEventListener("input", () => {
-    const hex = hexInput.value.trim();
-
-    if (isValidHex(hex)) {
-        updateColor(hex);
+    if (!colorInput || !hexInput || !colorPreview) {
+        console.error("Color Picker : élément HTML introuvable.");
+        return;
     }
-});
 
-// Copie HEX
-copyHex.addEventListener("click", async () => {
-    const hex = hexInput.value.trim();
+    // Validation HEX
+    const isValidHex = hex => /^#[0-9A-F]{6}$/i.test(hex);
 
-    if (!isValidHex(hex)) return;
-
-    try {
-        await navigator.clipboard.writeText(hex.toUpperCase());
-        copyHex.textContent = "✅";
-
-        setTimeout(() => {
-            copyHex.textContent = "📋";
-        }, 1200);
-
-    } catch (error) {
-        console.error("Erreur de copie :", error);
+    // Mise à jour de l'aperçu
+    function updatePreview(color) {
+        colorPreview.style.setProperty("background-color", color, "important");
+        colorPreview.style.color = getContrastColor(color);
+        colorPreview.textContent = color.toUpperCase();
     }
-});
 
-// Initialisation
-updateColor(colorInput.value);
+    // Contraste automatique
+    function getContrastColor(hex) {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+
+        return (0.299 * r + 0.587 * g + 0.114 * b) > 150
+            ? "#000000"
+            : "#FFFFFF";
+    }
+
+    // Changement via le color picker
+    colorInput.addEventListener("input", () => {
+        const color = colorInput.value.toUpperCase();
+
+        hexInput.value = color;
+        updatePreview(color);
+    });
+
+    // Changement via le champ HEX
+    hexInput.addEventListener("input", () => {
+        const color = hexInput.value.trim();
+
+        if (!isValidHex(color)) return;
+
+        const normalizedColor = color.toUpperCase();
+
+        colorInput.value = normalizedColor;
+        updatePreview(normalizedColor);
+    });
+
+    // Copie HEX
+    copyHex?.addEventListener("click", async () => {
+        const color = hexInput.value.trim();
+
+        if (!isValidHex(color)) return;
+
+        try {
+            await navigator.clipboard.writeText(color.toUpperCase());
+            copyHex.textContent = "✅";
+
+            setTimeout(() => {
+                copyHex.textContent = "📋";
+            }, 1200);
+
+        } catch (error) {
+            console.error("Erreur de copie :", error);
+        }
+    });
+
+    // Initialisation
+    updatePreview(colorInput.value);
+
+});

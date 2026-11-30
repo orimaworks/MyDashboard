@@ -1482,5 +1482,4 @@ details[open] summary::after {
     border: 1px solid #ccc;
     font-family: monospace;
     font-weight: bold;
-    transition: background-color 0.15s ease;
 }

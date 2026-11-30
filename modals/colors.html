@@ -430,14 +430,14 @@
 
 <script>
 const colorInput = document.getElementById("colorInput");
-//const hexInput = document.getElementById("hexInput");
-//const colorPreview = document.getElementById("colorPreview");
+const hexInput = document.getElementById("hexInput");
+const colorPreview = document.getElementById("colorPreview");
 
-// Mise à jour de l'aperçu et du code HEX
+// Mise à jour des éléments
 function updateColor(color) {
     colorPreview.style.backgroundColor = color;
     colorInput.value = color;
-//    hexInput.value = color.toUpperCase();
+    hexInput.value = color.toUpperCase();
 }
 
 // Sélection via le picker
@@ -446,13 +446,13 @@ colorInput.addEventListener("input", () => {
 });
 
 // Saisie manuelle du code HEX
-//hexInput.addEventListener("input", () => {
-//    const hex = hexInput.value.trim();
+hexInput.addEventListener("input", () => {
+    const hex = hexInput.value.trim();
 
-//    if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
-//        updateColor(hex);
-//    }
-//});
+    if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+        updateColor(hex);
+    }
+});
 </script>
 
     <!-- ================================================== -->

@@ -224,7 +224,39 @@ date: ""
         <li><code>appwiz.cpl</code> : ouvrir Programmes et fonctionnalités.</li>
         <li><code>%userprofile%</code> : ouvrir le dossier du profil utilisateur.</li>
         <li><code>C:\ProgramData</code> : accéder au dossier des données communes des programmes.</li>
+        <li><code>resmon</code> : ouvrir le Moniteur de ressources (CPU, mémoire, disque et réseau).</li>
+        <li><code>perfmon</code> : ouvrir le Moniteur de performances (compteurs et graphiques de surveillance).</li>
+        <li><code>perfmon /rel</code> : ouvrir le Moniteur de fiabilité (historique des erreurs et des plantages).</li>
+        <li><code>eventvwr.msc</code> : ouvrir l'Observateur d'événements (journaux système et applicatifs).</li>
+        <li><code>control</code> : ouvrir le Panneau de configuration.</li>
+        <li><code>compmgmt.msc</code> : ouvrir la Gestion de l'ordinateur (outils d'administration regroupés).</li>
+        <li><code>taskschd.msc</code> : ouvrir le Planificateur de tâches (gestion des tâches automatisées).</li>
+        <li><code>diskpart</code> : lancer l'utilitaire avancé de gestion des disques et partitions (terminal, administrateur recommandé).</li>
+        <li><code>sysdm.cpl</code> : ouvrir les Propriétés système (nom du PC, performances, profils et paramètres système avancés).</li>
+        <li><code>gpedit.msc</code> : ouvrir l'Éditeur de stratégie de groupe locale (Windows Pro et éditions compatibles).</li>
+        <li><code>lusrmgr.msc</code> : gérer les utilisateurs et groupes locaux (Windows Pro et éditions compatibles).</li>
+        <li><code>certmgr.msc</code> : gérer les certificats de l'utilisateur actuel.</li>
+        <li><code>tpm.msc</code> : gérer le module de plateforme sécurisée TPM.</li>
+        <li><code>dxdiag</code> : afficher les informations et diagnostics DirectX (carte graphique, audio, pilotes).</li>
+        <li><code>charmap</code> : ouvrir la Table des caractères spéciaux.</li>
+        <li><code>osk</code> : afficher le clavier visuel.</li>
+        <li><code>control printers</code> : ouvrir la gestion des imprimantes et périphériques associés.</li>
     </ul>
+    <br>
+    
+    <h3>🔏 Outils spécialisés du panneau de configuration</h3>
+    <ul>
+        <li><code>mmsys.cpl</code> : gérer les périphériques audio et les paramètres de son.</li>
+        <li><code>powercfg.cpl</code> : gérer les modes et paramètres d'alimentation.</li>
+        <li><code>timedate.cpl</code> : régler la date, l'heure et le fuseau horaire.</li>
+        <li><code>inetcpl.cpl</code> : ouvrir les propriétés Internet (paramètres réseau et sécurité historiques).</li>
+        <li><code>main.cpl</code> : configurer les paramètres de la souris.</li>
+        <li><code>joy.cpl</code> : gérer et tester les contrôleurs de jeu.</li>
+        <li><code>firewall.cpl</code> : ouvrir les paramètres du Pare-feu Windows Defender.</li>
+        <li><code>wf.msc</code> : ouvrir le Pare-feu Windows Defender avec fonctions avancées de sécurité (règles entrantes et sortantes).</li>
+        <li><code>appwiz.cpl</code> : ouvrir Programmes et fonctionnalités.</li>
+    </ul>
+
 
     <br>
     <h3>🌐 Réseau</h3>
@@ -235,18 +267,56 @@ date: ""
         <li><code>ping adresse_ip</code> : tester la connectivité vers une adresse IP.</li>
         <li><code>netstat -ano</code> : afficher les connexions réseau et les identifiants des processus associés.</li>
         <li><code>ncpa.cpl</code> : ouvrir les connexions réseau.</li>
+        <li><code>hostname</code> : afficher le nom de l'ordinateur.</li>
+        <li><code>getmac</code> : afficher les adresses physiques MAC des interfaces réseau.</li>
+        <li><code>nslookup nom_de_domaine</code> : interroger un serveur DNS pour résoudre un nom de domaine.</li>
+        <li><code>tracert adresse_ip</code> : afficher le chemin réseau emprunté jusqu'à une destination.</li>
+        <li><code>pathping adresse_ip</code> : analyser le chemin réseau et mesurer les pertes de paquets.</li>
+        <li><code>arp -a</code> : afficher la table ARP associant les adresses IP aux adresses MAC connues.</li>
+        <li><code>route print</code> : afficher la table de routage réseau de Windows.</li>
+        <li><code>net use</code> : afficher les connexions aux lecteurs et ressources réseau partagés.</li>
+        <li><code>netstat -b</code> : afficher les connexions réseau avec les exécutables associés (administrateur parfois nécessaire).</li>
     </ul>
 
     <br>
     <h3>🔒 Sécurité et confidentialité</h3>
     <ul>
+        <li><code>mrt</code> : lancer l'outil de suppression des logiciels malveillants Microsoft.</li>
+        <li><code>wscui.cpl</code> : ouvrir le Centre de sécurité et de maintenance (interface historique, selon version de Windows).</li>
+        <li><code>chkdsk</code> : vérifier l'intégrité logique d'un système de fichiers (terminal, options et droits nécessaires selon l'opération).</li>
+        <li><code>DISM /Online /Cleanup-Image /CheckHealth</code> : vérifier si l'image système Windows est signalée comme endommagée (terminal administrateur).</li>
+        <li><code>DISM /Online /Cleanup-Image /RestoreHealth</code> : analyser et réparer l'image système Windows (terminal administrateur).</li>
         <li><code>netplwiz</code> : gérer les comptes utilisateur et certaines options de connexion.</li>
         <li><code>sfc /scannow</code> : analyser et tenter de réparer les fichiers système protégés (terminal exécuté en administrateur recommandé).</li>
         <li><code>secpol.msc</code> : gérer les stratégies de sécurité locale sur les éditions Windows compatibles, notamment Pro.</li>
+        
     </ul>
+<br>
+
+    <h3>🗃️ Dossiers spéciaux Windows</h3>
+    <ul>
+        <li><code>shell:desktop</code> : ouvrir le Bureau de l'utilisateur.</li>
+        <li><code>shell:downloads</code> : ouvrir le dossier Téléchargements.</li>
+        <li><code>shell:documents</code> : ouvrir le dossier Documents.</li>
+        <li><code>shell:recent</code> : afficher les éléments récemment utilisés.</li>
+        <li><code>shell:sendto</code> : ouvrir le dossier contenant les raccourcis du menu Envoyer vers.</li>
+        <li><code>shell:fonts</code> : ouvrir le dossier des polices installées.</li>
+        <li><code>shell:appsfolder</code> : afficher la liste des applications installées et accessibles depuis Windows.</li>
+        <li><code>shell:common startup</code> : ouvrir le dossier de démarrage automatique commun à tous les utilisateurs.</li>
+    </ul>
+
 
     <br>
     <h3>🛑 Arrêt et redémarrage de Windows</h3>
+<pre>
+Paramètres de shutdown :
+/s : arrêter Windows.
+/r : redémarrer Windows.
+/t <secondes> : définir le délai avant l'arrêt ou le redémarrage (0 = immédiat).
+/a : annuler un arrêt ou redémarrage programmé (avant son exécution).
+/f : forcer la fermeture des applications sans demander confirmation (risque de perte de données).
+/h : mettre Windows en veille prolongée.
+</pre>
     <ul>
         <li><code>shutdown /s /t 0</code> : arrêter Windows immédiatement.</li>
         <li><code>shutdown /r /t 0</code> : redémarrer Windows immédiatement.</li>

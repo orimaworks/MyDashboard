@@ -61,37 +61,57 @@ Get-Member</pre>
             <strong>Get-Member</strong> → Qu'est-ce que contient l'objet retourné ?
         </p>
 
+        <h3>⌨️ Renommer massivement</h3>
+        <ul>
+            <li>
+                <strong>Mettre en majuscule tous les fichiers : </strong>
+                <p>Retirer -Recurse pour ne pas impacter les sous-dossiers</p>
+<pre>Get-ChildItem -File -Recurse | Rename-Item -NewName { $_.Name.ToUpper() }</pre>
+            </li>
+            <li>
+                <strong>Les deux actions combinées : </strong>
+                <code>Get-ChildItem -File -Recurse | Rename-Item -NewName { ($_.Name -replace '_', ' ').ToUpper() }</code>
+            </li>
+
+            <li>
+                <strong>Remplacer un caractère :</strong>
+<pre>Get-ChildItem -File | Rename-Item -NewName { $_.Name -replace '_', ' ' }</pre>
+            </li>
+        </ul>
+
+        <li>
+            <strong>Obtenir la taille des dossiers, et les classer dans l'ordre :</strong>
+<pre>
+Get-ChildItem -Directory | ForEach-Object {
+    $taille = (Get-ChildItem $_.FullName -File -Recurse -ErrorAction SilentlyContinue |
+        Measure-Object -Property Length -Sum).Sum
+
+    [PSCustomObject]@{
+        Dossier = $_.Name
+        Taille_Go = [math]::Round($taille / 1GB, 2)
+    }
+} | Sort-Object Taille_Go -Descending | Format-Table -AutoSize</pre>
+<p>Explications : </p>
+<pre>
+- Get-ChildItem -Directory : récupère les dossiers.
+- Get-ChildItem -Recurse : parcourt leur contenu, y compris les sous-dossiers.
+- Measure-Object -Property Length -Sum : additionne la taille des fichiers en octets.
+- 1GB : unité PowerShell correspondant à 1 073 741 824 octets.
+- [math]::Round(..., 2) : arrondit à deux décimales.
+- Sort-Object -Descending : classe du plus volumineux au moins volumineux.
+</pre>        
+</li>
+
+
+
+
         <h3>⌨️ Travailler sans souris</h3>
 
         <ul>
             <li>
-                <strong>Complétion automatique</strong><br>
-                <code>Tab</code>
-                — Complète automatiquement les commandes, paramètres et chemins.
-            </li>
-
-            <li>
-                <strong>Historique précédent</strong><br>
-                <code>↑</code>
-                — Rappelle la commande précédente.
-            </li>
-
-            <li>
-                <strong>Historique suivant</strong><br>
-                <code>↓</code>
-                — Parcourt l'historique dans l'autre sens.
-            </li>
-
-            <li>
                 <strong>Recherche dans l'historique</strong><br>
                 <code>Ctrl + R</code>
                 — Recherche une commande déjà utilisée.
-            </li>
-
-            <li>
-                <strong>Interrompre une commande</strong><br>
-                <code>Ctrl + C</code>
-                — Arrête la commande en cours.
             </li>
 
             <li>

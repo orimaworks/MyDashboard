@@ -890,10 +890,10 @@ dialog button {
 	right: 10px;
 }
 
-
-
-#numTiers {
-	width: 50vw;
+dialog img {
+    max-width:60px; 
+    height: auto;
+    margin-bottom: -20px;
 }
 
 #cheatSheets {

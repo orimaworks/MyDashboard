@@ -131,7 +131,6 @@ button {
 	/* margin-top: 1%; */
 }
 
-
 button:hover {
 	background-color: var(--couleur-hover);
     cursor: url("./img/gtavcurseur.cur")0 0, auto; /*0 0 indique que le point de clic se situe en haut à gauche de l'image.*/
@@ -141,11 +140,11 @@ button:hover {
     box-shadow: 0 4px 10px rgba(0,0,0,.25);
 }
 
+/* Bouton de fermeture */
 #btn_fermeture {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
 
     width: 34px;
     min-width: 34px;
@@ -160,19 +159,58 @@ button:hover {
     border-radius: 50%;
 
     background: var(--couleur-secondaire);
-    color: var(--couleur-primaire);
+    color: white;
 
-    font-size: 1.5rem;
     cursor: pointer;
+    flex-shrink: 0;
 
-    transition: background .2s ease, transform .15s ease;
+    transition: background .2s ease,
+                transform .2s ease,
+                box-shadow .2s ease;
 }
 
+/* Dessin de la croix */
+#btn_fermeture span {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+#btn_fermeture span::before,
+#btn_fermeture span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 14px;
+    height: 2px;
+
+    border-radius: 2px;
+    background: currentColor;
+}
+
+#btn_fermeture span::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+#btn_fermeture span::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Survol */
 #btn_fermeture:hover {
     background: var(--couleur-hover);
-    transform: translateY(-2px);
+    transform: rotate(90deg);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
 }
 
+/* Accessibilité clavier */
+#btn_fermeture:focus-visible {
+    outline: 2px solid var(--couleur-secondaire);
+    outline-offset: 3px;
+}
 .card {
     display: flex;
     flex: 1 1 170px;

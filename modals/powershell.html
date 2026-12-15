@@ -79,6 +79,7 @@ Get-Member</pre>
                 <code>Get-ChildItem -File -Recurse | Rename-Item -NewName { ($_.Name -replace '_', ' ').ToUpper() }</code>
             </li>
         </ul>
+        
         <ul>
             <li>
             <strong>Obtenir la taille des dossiers, et les classer dans l'ordre :</strong>
@@ -104,9 +105,9 @@ Get-Member</pre>
                         - 1GB : unité PowerShell correspondant à 1 073 741 824 octets.
                         - [math]::Round(..., 2) : arrondit à deux décimales.
                         - Sort-Object -Descending : classe du plus volumineux au moins volumineux.
-                    </pre>        
+                </pre>        
             </li>
-    </ul>
+        </ul>
         
 
 

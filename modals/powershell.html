@@ -81,6 +81,7 @@ Get-Member</pre>
 
         <li>
             <strong>Obtenir la taille des dossiers, et les classer dans l'ordre :</strong>
+            
 <pre>
 Get-ChildItem -Directory | ForEach-Object {
     $taille = (Get-ChildItem $_.FullName -File -Recurse -ErrorAction SilentlyContinue |
@@ -91,6 +92,10 @@ Get-ChildItem -Directory | ForEach-Object {
         Taille_Go = [math]::Round($taille / 1GB, 2)
     }
 } | Sort-Object Taille_Go -Descending | Format-Table -AutoSize</pre>
+<p>Pour inclure les éléments cachés dans le calcul, ajouter -Force </p>
+<code>Get-ChildItem $_.FullName -File -Recurse -Force -ErrorAction SilentlyContinue</code>
+<br>
+
 <p>Explications : </p>
 <pre>
 - Get-ChildItem -Directory : récupère les dossiers.

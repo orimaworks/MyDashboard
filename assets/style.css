@@ -146,21 +146,33 @@ button:hover {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    width: 34px;
+    min-width: 34px;
     max-width: 34px;
+
+    height: 34px;
+    min-height: 34px;
     max-height: 34px;
+
     padding: 0;
     border: none;
     border-radius: 50%;
+
     background: var(--couleur-secondaire);
     color: var(--couleur-primaire);
+
     font-size: 1.5rem;
     cursor: pointer;
-    /* transition: background 0.2s, color 0.2s; */
+
+    transition: background .2s ease, transform .15s ease;
 }
 
 #btn_fermeture:hover {
-        background: var(--couleur-hover);
+    background: var(--couleur-hover);
+    transform: translateY(-2px);
 }
+
 .card {
     display: flex;
     flex: 1 1 170px;

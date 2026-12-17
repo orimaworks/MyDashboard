@@ -61,53 +61,98 @@ Get-Member</pre>
             <strong>Get-Member</strong> → Qu'est-ce que contient l'objet retourné ?
         </p>
 
-        <h3>⌨️ Renommer massivement</h3>
-        <ul>
-            <li>
-                <strong>Mettre en majuscule tous les fichiers : </strong>
-                <p>Retirer -Recurse pour ne pas impacter les sous-dossiers</p>
-            <pre>Get-ChildItem -File -Recurse | Rename-Item -NewName { $_.Name.ToUpper() }</pre>
-            </li>
-            
-            <li>
-                <strong>Remplacer un caractère :</strong>
-                <pre>Get-ChildItem -File | Rename-Item -NewName { $_.Name -replace '_', ' ' }</pre>
-            </li>
+<h3>⌨️ Renommer massivement</h3>
+<ul>
+    <li>
+        <strong>Mettre en majuscule tous les fichiers :</strong>
+        <p>Retirer <code>-Recurse</code> pour ne pas parcourir les sous-dossiers.</p>
+        <pre>Get-ChildItem -File -Recurse | Rename-Item -NewName { $_.Name.ToUpper() }</pre>
+    </li>
 
-            <li>
-                <strong>Les deux actions combinées : </strong>
-                <code>Get-ChildItem -File -Recurse | Rename-Item -NewName { ($_.Name -replace '_', ' ').ToUpper() }</code>
-            </li>
-        </ul>
-        
-        <ul>
-            <li>
-            <strong>Obtenir la taille des dossiers, et les classer dans l'ordre :</strong>
-                <pre>
-                    Get-ChildItem -Directory | ForEach-Object {
-                        $taille = (Get-ChildItem $_.FullName -File -Recurse -ErrorAction SilentlyContinue |
-                        Measure-Object -Property Length -Sum).Sum
-                        
-                        [PSCustomObject]@{
-                            Dossier = $_.Name
-                            Taille_Go = [math]::Round($taille / 1GB, 2)
-                        }
-                    } | Sort-Object Taille_Go -Descending | Format-Table -AutoSize</pre>
-                    <p>Pour inclure les éléments cachés dans le calcul, ajouter -Force </p>
-                    <code>Get-ChildItem $_.FullName -File -Recurse -Force -ErrorAction SilentlyContinue</code>
-                    <br>
-                    
-                    <p>Explications : </p>
-                    <pre>
-                        - Get-ChildItem -Directory : récupère les dossiers.
-                        - Get-ChildItem -Recurse : parcourt leur contenu, y compris les sous-dossiers.
-                        - Measure-Object -Property Length -Sum : additionne la taille des fichiers en octets.
-                        - 1GB : unité PowerShell correspondant à 1 073 741 824 octets.
-                        - [math]::Round(..., 2) : arrondit à deux décimales.
-                        - Sort-Object -Descending : classe du plus volumineux au moins volumineux.
-                </pre>        
-            </li>
-        </ul>
+    <li>
+        <strong>Remplacer un caractère :</strong>
+        <p>Exemple : remplacer tous les underscores par des espaces.</p>
+        <pre>Get-ChildItem -File | Rename-Item -NewName { $_.Name -replace '_', ' ' }</pre>
+    </li>
+
+    <li>
+        <strong>Combiner plusieurs actions :</strong>
+        <p>Remplacer les underscores par des espaces et mettre le nom en majuscules.</p>
+        <pre>Get-ChildItem -File -Recurse | Rename-Item -NewName { ($_.Name -replace '_', ' ').ToUpper() }</pre>
+    </li>
+
+    <li>
+        <strong>Simuler un renommage :</strong>
+        <p>Ajouter <code>-WhatIf</code> pour visualiser les modifications sans les appliquer.</p>
+        <pre>Get-ChildItem -File -Recurse | Rename-Item -NewName { $_.Name.ToUpper() } -WhatIf</pre>
+    </li>
+</ul>
+
+<h3>📊 Taille des dossiers</h3>
+<ul>
+    <li>
+        <strong>Obtenir la taille des dossiers et les classer par volume :</strong>
+        <pre>
+Get-ChildItem -Directory | ForEach-Object {
+    $taille = (Get-ChildItem $_.FullName -File -Recurse -ErrorAction SilentlyContinue |
+        Measure-Object -Property Length -Sum).Sum
+
+    [PSCustomObject]@{
+        Dossier = $_.Name
+        Taille_Go = [math]::Round($taille / 1GB, 2)
+    }
+} | Sort-Object Taille_Go -Descending | Format-Table -AutoSize</pre>
+
+        <p>Pour inclure les éléments cachés dans le calcul, ajouter <code>-Force</code> :</p>
+        <pre>Get-ChildItem $_.FullName -File -Recurse -Force -ErrorAction SilentlyContinue</pre>
+
+        <p><strong>Explications :</strong></p>
+        <pre>
+- Get-ChildItem -Directory : récupère les dossiers.
+- Get-ChildItem -Recurse : parcourt le contenu des sous-dossiers.
+- Measure-Object -Property Length -Sum : additionne la taille des fichiers en octets.
+- 1GB : unité PowerShell correspondant à 1 073 741 824 octets.
+- [math]::Round(..., 2) : arrondit à deux décimales.
+- Sort-Object -Descending : classe du plus volumineux au moins volumineux.</pre>
+    </li>
+</ul>
+
+<h3>📄 Exporter les noms de fichiers</h3>
+<ul>
+    <li>
+        <strong>Exporter les noms avec extensions :</strong>
+        <p>Enregistre les noms de fichiers dans un fichier texte.</p>
+        <pre>Get-ChildItem -File | Select-Object -ExpandProperty Name | Out-File "liste.txt" -Encoding utf8</pre>
+    </li>
+
+    <li>
+        <strong>Exporter les noms sans extensions :</strong>
+        <pre>Get-ChildItem -File | Select-Object -ExpandProperty BaseName | Out-File "liste.txt" -Encoding utf8</pre>
+    </li>
+
+    <li>
+        <strong>Inclure les sous-dossiers :</strong>
+        <p>Ajouter <code>-Recurse</code> pour parcourir toute l'arborescence.</p>
+        <pre>Get-ChildItem -File -Recurse | Select-Object -ExpandProperty Name | Out-File "liste.txt" -Encoding utf8</pre>
+    </li>
+
+    <li>
+        <strong>Exporter les chemins complets :</strong>
+        <p>Permet de connaître l'emplacement exact de chaque fichier.</p>
+        <pre>Get-ChildItem -File -Recurse | Select-Object -ExpandProperty FullName | Out-File "liste.txt" -Encoding utf8</pre>
+    </li>
+</ul>
+
+<p><strong>À retenir :</strong></p>
+<pre>
+- Name : nom du fichier avec extension.
+- BaseName : nom du fichier sans extension.
+- FullName : chemin complet du fichier.
+- Out-File : écrit le résultat dans un fichier texte.
+- -Encoding utf8 : définit l'encodage du fichier.
+- -Recurse : inclut les sous-dossiers.
+</pre>
+<p>Attention : enregistrer le fichier TXT en dehors du dossier analysé pour éviter de l'inclure dans l'export.</p>
         
 
 
